@@ -1,5 +1,6 @@
-/target
+target/
 .DS_Store
 .remember/
 .env
 .env.*
+!.env.example

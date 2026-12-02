@@ -161,6 +161,22 @@ En código: `rules.field("nit", [Rule::custom(StdNum::new("gt.nit"))])`. Para gu
 
 Laravel Rust está en beta, así que este crate fija su versión exacta (`=0.1.4`): su aplicación debe usar esa misma versión.
 
+## Proyectos de ejemplo
+
+Ambos usan el crate de esta carpeta (`path = "../.."`).
+
+- [`examples/rust-app`](https://github.com/momotombodevs/stdnum-centroamerica-rust/tree/main/examples/rust-app), creado con `cargo new`. `cargo run` genera y valida un número de cada documento; `cargo run -- ni.cedula 001-251075-0012S` valida el que usted indique.
+- [`examples/laravel-app`](https://github.com/momotombodevs/stdnum-centroamerica-rust/tree/main/examples/laravel-app), creado con `laravel new --rust`. El formulario está en `/registrations/create`.
+
+```sh
+cd examples/laravel-app
+cp .env.example .env      # usa SQLite
+npm install
+laravel key:generate
+laravel migrate
+laravel dev               # http://127.0.0.1:8000/registrations/create
+```
+
 ## Desarrollo
 
 ```sh

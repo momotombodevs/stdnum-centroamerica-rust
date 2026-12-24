@@ -4,4 +4,5 @@ mod common;
 mod generate;
 mod mrz;
 mod parity;
+mod privacy;
 mod support;

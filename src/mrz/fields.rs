@@ -3,6 +3,8 @@ use crate::ValidationError;
 use crate::util::{check_date, is_digits, number};
 
 const UNKNOWN_DATE: &str = "<<<<<<";
+/// Año, mes o día desconocido.
+const UNKNOWN_PART: &str = "<<";
 
 /// Campos de una MRZ compacta, ya separados de la disposición de líneas de cada formato.
 /// Los que la especificación reparte en varios tramos se guardan como trozos en orden.
@@ -48,6 +50,23 @@ impl<'a> Checked<'a> {
         }
         is_digits(self.value, 6..=6)
             && check_date(2000, number(&self.value[2..4]), number(&self.value[4..6]))
+    }
+
+    /// Como [`is_date`](Self::is_date), o con el año, el mes o el día desconocidos (`<<`), que
+    /// solo se admiten en el nacimiento (Doc 9303-3, 4.8).
+    fn is_birth_date(self) -> bool {
+        if self.is_unknown_date() || !self.value.contains(UNKNOWN_PART) {
+            return self.is_date();
+        }
+        let part = |start: usize| match &self.value[start..start + 2] {
+            UNKNOWN_PART => Some(1),
+            digits => is_digits(digits, 2..=2).then(|| number(digits)),
+        };
+        // Sin mes se admite cualquier día hasta 31, como en enero.
+        matches!(
+            (part(0), part(2), part(4)),
+            (Some(_), Some(month), Some(day)) if check_date(2000, month, day)
+        )
     }
 
     fn date_matches(self) -> bool {
@@ -116,7 +135,7 @@ impl MrzFields<'_> {
             && !self.name.starts_with('<')
             && self.name.bytes().all(is_letter_or_filler)
             && matches!(self.sex, 'M' | 'F' | 'X' | '<')
-            && self.birth.is_date()
+            && self.birth.is_birth_date()
             && self.expiry.is_date()
     }
 

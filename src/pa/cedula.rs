@@ -1,3 +1,5 @@
+use std::fmt;
+
 use crate::normalize::with_single_dashes;
 use crate::util::{is_digits, number};
 use crate::{Document, Parse, ValidationError};
@@ -17,6 +19,7 @@ pub struct Cedula;
 
 /// Tipo de cédula de Panamá, según el prefijo.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[non_exhaustive]
 pub enum CedulaKind {
     /// Nacido en Panamá: `P-TOMO-ASIENTO`.
     Birth,
@@ -29,7 +32,8 @@ pub enum CedulaKind {
 }
 
 /// Componentes de una cédula de Panamá, tal como aparecen en el número.
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Clone, PartialEq, Eq)]
+#[non_exhaustive]
 pub struct CedulaData {
     /// Tipo de cédula.
     pub kind: CedulaKind,
@@ -41,6 +45,16 @@ pub struct CedulaData {
     pub volume: Option<String>,
     /// Asiento (en la de extranjero domiciliado, el número de orden).
     pub entry: String,
+}
+
+/// Omite los datos que identifican a la persona, para que no acaben en registros ni en mensajes de `panic!`.
+impl fmt::Debug for CedulaData {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.debug_struct("CedulaData")
+            .field("kind", &self.kind)
+            .field("province_code", &self.province_code)
+            .finish_non_exhaustive()
+    }
 }
 
 pub(super) struct Reading<'a> {

@@ -4,7 +4,7 @@
 [![crates.io](https://img.shields.io/crates/v/stdnum-centroamerica)](https://crates.io/crates/stdnum-centroamerica)
 [![docs.rs](https://img.shields.io/docsrs/stdnum-centroamerica)](https://docs.rs/stdnum-centroamerica)
 
-Validación, formato y lectura de documentos de identidad y fiscales de Centroamérica, y MRZ de ICAO 9303. Sin dependencias en el núcleo, sin `unsafe`. Equivale a [`momotombo/stdnum-centroamerica`](https://packagist.org/packages/momotombo/stdnum-centroamerica) v0.5.0 de PHP: los tests comparan ambos con los mismos casos.
+Validación, formato y lectura de documentos de identidad y fiscales de Centroamérica, y MRZ de ICAO 9303. Sin dependencias en el núcleo, sin `unsafe`. Equivale a [`momotombo/stdnum-centroamerica`](https://packagist.org/packages/momotombo/stdnum-centroamerica) v0.5.0 de PHP, más la corrección posterior de las fechas parciales en la MRZ: los tests comparan ambos con los mismos casos.
 
 > Validate, format and parse Central American national and tax IDs (Guatemala, El Salvador, Honduras, Nicaragua, Costa Rica, Panama) and ICAO 9303 MRZ. Docs are in Spanish.
 
@@ -92,7 +92,7 @@ Las claves no distinguen mayúsculas. `keys()` y `describe()` listan los documen
 | Internacional | MRZ de cédula (TD1) | `mrz.td1` | completa (ICAO 9303) |
 | Internacional | MRZ de identidad (TD2) | `mrz.td2` | completa (ICAO 9303) |
 
-`parse` está disponible en `gt.dpi`, `hn.identidad`, `ni.cedula`, `pa.cedula` y las tres MRZ. Lo que devuelve son datos personales: trátelo como tal.
+`parse` está disponible en `gt.dpi`, `hn.identidad`, `ni.cedula`, `pa.cedula` y las tres MRZ. Lo que devuelve son datos personales: trátelo como tal. `{:?}` omite los que identifican a la persona, para que no acaben en registros.
 
 ### Opciones
 
@@ -112,6 +112,7 @@ Las claves no distinguen mayúsculas. `keys()` y `describe()` listan los documen
 - En **Guatemala**, `CF` (consumidor final) no es un NIT y se rechaza; acéptelo aparte si su formulario lo admite.
 - En **Panamá** los guiones forman parte del número: guarde `format`, no `compact`.
 - En **Honduras**, el año de inscripción se compara con la fecha UTC del sistema.
+- En **WebAssembly** sin sistema operativo (`wasm32-unknown-unknown`) la biblioteca estándar no tiene reloj y leerlo causa un `panic!`: afecta a `hn.identidad` y a `birth_year_candidates(None)` de Nicaragua, al que puede pasarle la fecha.
 - Para un documento propio, implemente el trait `Document`; no hay un registro global como `Registry::register()` de PHP.
 
 Las fuentes de cada regla están en [docs/fuentes.md](https://github.com/momotombodevs/stdnum-centroamerica-rust/blob/main/docs/fuentes.md).
@@ -159,7 +160,12 @@ En código: `rules.field("nit", [Rule::custom(StdNum::new("gt.nit"))])`. Para gu
 
 `message_for` reemplaza el mensaje de un motivo; `.message(...)`, de Laravel Rust, el de todos.
 
-Laravel Rust está en beta, así que este crate fija su versión exacta (`=0.1.4`): su aplicación debe usar esa misma versión.
+Laravel Rust está en beta y cambia su API entre versiones menores. Su aplicación debe usar la que corresponda:
+
+| `stdnum-centroamerica` | Laravel Rust |
+|------------------------|--------------|
+| 0.2 | 0.5 |
+| 0.1 | 0.1.4 |
 
 ## Proyectos de ejemplo
 

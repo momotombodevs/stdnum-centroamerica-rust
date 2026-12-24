@@ -1,3 +1,5 @@
+use std::fmt;
+
 use crate::data::honduras::{MUNICIPIOS_POR_DEPARTAMENTO, SPECIAL_CODES};
 use crate::data::municipality_count;
 use crate::normalize::group;
@@ -13,7 +15,8 @@ use crate::{Document, Parse, ValidationError};
 pub struct Identidad;
 
 /// Componentes de un número de identidad de Honduras.
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Clone, PartialEq, Eq)]
+#[non_exhaustive]
 pub struct IdentidadData {
     /// Departamento, 1-18; `None` con un código especial.
     pub department_code: Option<u8>,
@@ -25,6 +28,17 @@ pub struct IdentidadData {
     pub sequence: String,
     /// `0880` (doble nacionalidad) o `0890` (naturalizados).
     pub special_code: Option<String>,
+}
+
+/// Omite los datos que identifican a la persona, para que no acaben en registros ni en mensajes de `panic!`.
+impl fmt::Debug for IdentidadData {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.debug_struct("IdentidadData")
+            .field("department_code", &self.department_code)
+            .field("municipality_code", &self.municipality_code)
+            .field("special_code", &self.special_code)
+            .finish_non_exhaustive()
+    }
 }
 
 fn check(compact: &str, current_year: u16) -> Result<(), ValidationError> {

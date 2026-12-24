@@ -1,5 +1,5 @@
 use stdnum_centroamerica::{
-    self as stdnum, Document, DocumentError, Level, Options, Parsed, ValidationError, gt, ni, sv,
+    self as stdnum, Document, DocumentError, Level, Options, Parsed, ValidationError, ni, sv,
 };
 
 fn options_error(key: &str, options: Options) -> String {
@@ -63,6 +63,7 @@ fn the_readme_table_matches_the_catalog() {
         let level = match info.level {
             Level::Complete => "completa",
             Level::Format => "formato",
+            other => panic!("{other:?} no está en la tabla del README"),
         };
         let row = format!("| {} | `{}` | {level}", info.name, info.key);
         assert!(readme.contains(&row), "{row}");
@@ -114,14 +115,11 @@ fn unsupported_options_are_reported_like_php() {
 #[test]
 fn parses_only_documents_with_components() {
     let parsed = stdnum::parse("gt.dpi", "1234 56789 0101").unwrap();
-    assert_eq!(
-        parsed,
-        Some(Parsed::GtDpi(gt::DpiData {
-            serial: "12345678".into(),
-            department_code: 1,
-            municipality_code: 1,
-        }))
-    );
+    let Some(Parsed::GtDpi(data)) = parsed else {
+        panic!("{parsed:?}");
+    };
+    assert_eq!(data.serial, "12345678");
+    assert_eq!((data.department_code, data.municipality_code), (1, 1));
     assert_eq!(stdnum::parse("gt.dpi", "1234567880101"), Ok(None));
     assert_eq!(
         stdnum::parse("gt.nit", "576937-K").unwrap_err().to_string(),

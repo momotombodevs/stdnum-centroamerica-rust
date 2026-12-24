@@ -1,3 +1,5 @@
+use std::fmt;
+
 use crate::data::guatemala::MUNICIPIOS_POR_DEPARTAMENTO;
 use crate::data::municipality_count;
 use crate::normalize::group;
@@ -25,7 +27,8 @@ impl Default for Dpi {
 }
 
 /// Componentes de un DPI.
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Clone, PartialEq, Eq)]
+#[non_exhaustive]
 pub struct DpiData {
     /// Los ocho dígitos del número de registro.
     pub serial: String,
@@ -33,6 +36,16 @@ pub struct DpiData {
     pub department_code: u8,
     /// Municipio dentro del departamento.
     pub municipality_code: u8,
+}
+
+/// Omite los datos que identifican a la persona, para que no acaben en registros ni en mensajes de `panic!`.
+impl fmt::Debug for DpiData {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.debug_struct("DpiData")
+            .field("department_code", &self.department_code)
+            .field("municipality_code", &self.municipality_code)
+            .finish_non_exhaustive()
+    }
 }
 
 impl Dpi {

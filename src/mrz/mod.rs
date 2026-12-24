@@ -34,7 +34,7 @@ pub struct MrzData {
     pub document_number: String,
     /// Código ICAO de la nacionalidad.
     pub nationality: String,
-    /// AAMMDD, o `None` si no se especifica.
+    /// AAMMDD, con `<<` en el año, el mes o el día que se desconozca, o `None` si no se especifica.
     pub birth_date: Option<String>,
     /// `M`, `F` o `X`; `None` si no se especifica.
     pub sex: Option<char>,

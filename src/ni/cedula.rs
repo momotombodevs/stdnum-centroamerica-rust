@@ -1,3 +1,5 @@
+use std::fmt;
+
 use crate::data::nicaragua::{CODES, FOREIGN_CODE, MAX_CODE};
 use crate::normalize::group;
 use crate::util::{check_date, is_digits, number, today};
@@ -33,7 +35,7 @@ pub struct Cedula {
 }
 
 /// Componentes de una cédula de Nicaragua. El municipio y la letra no se contrastan con el CSE.
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Clone, PartialEq, Eq)]
 #[non_exhaustive]
 pub struct CedulaData {
     /// Código de municipio; 888 son nacidos en el extranjero (fuente única).
@@ -48,6 +50,15 @@ pub struct CedulaData {
     pub sequence: String,
     /// Letra de control tal como aparece.
     pub letter: char,
+}
+
+/// Omite los datos personales, para que no acaben en registros ni en mensajes de `panic!`.
+impl fmt::Debug for CedulaData {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.debug_struct("CedulaData")
+            .field("municipality_code", &self.municipality_code)
+            .finish_non_exhaustive()
+    }
 }
 
 impl CedulaData {

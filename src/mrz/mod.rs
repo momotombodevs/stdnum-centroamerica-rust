@@ -15,12 +15,14 @@ pub use td1::Td1;
 pub use td2::Td2;
 pub use td3::Td3;
 
+use std::fmt;
+
 use crate::ValidationError;
 use crate::normalize::{compact, group};
 use fields::MrzFields;
 
 /// Datos de una MRZ válida. Las fechas son AAMMDD tal como aparecen: el siglo no se infiere.
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Clone, PartialEq, Eq)]
 #[non_exhaustive]
 pub struct MrzData {
     /// Tipo de documento, p. ej. `P` (pasaporte) o `I` (cédula).
@@ -43,6 +45,16 @@ pub struct MrzData {
     pub expiry_date: Option<String>,
     /// Número personal u otros datos opcionales, sin relleno. En TD1 se juntan los dos campos.
     pub optional_data: String,
+}
+
+/// Omite los datos personales, para que no acaben en registros ni en mensajes de `panic!`.
+impl fmt::Debug for MrzData {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.debug_struct("MrzData")
+            .field("document_code", &self.document_code)
+            .field("issuing_state", &self.issuing_state)
+            .finish_non_exhaustive()
+    }
 }
 
 /// Dígito de control ICAO (pesos 7-3-1) de un campo de caracteres `A-Z`, `0-9` y `<`;

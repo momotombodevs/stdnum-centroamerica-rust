@@ -4,6 +4,8 @@ Formato de [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); versione
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-24
+
 > Cambio incompatible: el feature `laravel` pide Laravel Rust 0.5, y varios tipos son `#[non_exhaustive]`.
 
 ### Cambiado

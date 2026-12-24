@@ -4,6 +4,11 @@ Formato de [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); versione
 
 ## [Unreleased]
 
+> Cambio incompatible: el feature `laravel` pide Laravel Rust 0.5, y varios tipos son `#[non_exhaustive]`.
+
+### Cambiado
+- Feature `laravel`: usa `laravel-rust` 0.5 (cualquier 0.5.x) en lugar de la 0.1.4 exacta. Para seguir en la 0.1.4, use la 0.1 de este crate.
+
 ### Corregido
 - `mrz::Td1`, `mrz::Td2` y `mrz::Td3` aceptan una fecha de nacimiento conocida solo en parte, con `<<` en el año, el mes o el día que falta (`7408<<`), como dice ICAO Doc 9303-3, 4.8; antes solo admitían la fecha completa o toda desconocida. `parse` la devuelve tal como aparece, así que `birth_date` puede traer `<<`: compruébelo antes de convertirla en una fecha.
 

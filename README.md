@@ -4,7 +4,7 @@
 [![crates.io](https://img.shields.io/crates/v/stdnum-centroamerica)](https://crates.io/crates/stdnum-centroamerica)
 [![docs.rs](https://img.shields.io/docsrs/stdnum-centroamerica)](https://docs.rs/stdnum-centroamerica)
 
-Validación, formato y lectura de documentos de identidad y fiscales de Centroamérica, y MRZ de ICAO 9303. Sin dependencias en el núcleo, sin `unsafe`. Equivale a [`momotombo/stdnum-centroamerica`](https://packagist.org/packages/momotombo/stdnum-centroamerica) v0.5.0 de PHP: los tests comparan ambos con los mismos casos.
+Validación, formato y lectura de documentos de identidad y fiscales de Centroamérica, y MRZ de ICAO 9303. Sin dependencias en el núcleo, sin `unsafe`. Equivale a [`momotombo/stdnum-centroamerica`](https://packagist.org/packages/momotombo/stdnum-centroamerica) v0.5.0 de PHP, más la corrección posterior de las fechas parciales en la MRZ: los tests comparan ambos con los mismos casos.
 
 > Validate, format and parse Central American national and tax IDs (Guatemala, El Salvador, Honduras, Nicaragua, Costa Rica, Panama) and ICAO 9303 MRZ. Docs are in Spanish.
 
@@ -159,7 +159,12 @@ En código: `rules.field("nit", [Rule::custom(StdNum::new("gt.nit"))])`. Para gu
 
 `message_for` reemplaza el mensaje de un motivo; `.message(...)`, de Laravel Rust, el de todos.
 
-Laravel Rust está en beta, así que este crate fija su versión exacta (`=0.1.4`): su aplicación debe usar esa misma versión.
+Laravel Rust está en beta y cambia su API entre versiones menores. Su aplicación debe usar la que corresponda:
+
+| `stdnum-centroamerica` | Laravel Rust |
+|------------------------|--------------|
+| 0.2 | 0.5 |
+| 0.1 | 0.1.4 |
 
 ## Proyectos de ejemplo
 

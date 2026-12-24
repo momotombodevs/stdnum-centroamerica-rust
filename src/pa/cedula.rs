@@ -47,7 +47,7 @@ pub struct CedulaData {
     pub entry: String,
 }
 
-/// Omite los datos personales, para que no acaben en registros ni en mensajes de `panic!`.
+/// Omite los datos que identifican a la persona, para que no acaben en registros ni en mensajes de `panic!`.
 impl fmt::Debug for CedulaData {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         f.debug_struct("CedulaData")

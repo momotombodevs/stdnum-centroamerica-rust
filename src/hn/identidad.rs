@@ -30,7 +30,7 @@ pub struct IdentidadData {
     pub special_code: Option<String>,
 }
 
-/// Omite los datos personales, para que no acaben en registros ni en mensajes de `panic!`.
+/// Omite los datos que identifican a la persona, para que no acaben en registros ni en mensajes de `panic!`.
 impl fmt::Debug for IdentidadData {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         f.debug_struct("IdentidadData")

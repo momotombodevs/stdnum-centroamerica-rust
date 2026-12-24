@@ -11,7 +11,7 @@ Formato de [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); versione
 ### Cambiado
 - Feature `laravel`: usa `laravel-rust` 0.5 (cualquier 0.5.x) en lugar de la 0.1.4 exacta. Para seguir en la 0.1.4, use la 0.1 de este crate.
 - `ValidationError`, `Level`, `pa::CedulaKind` y los datos que devuelve `parse` (`gt::DpiData`, `hn::IdentidadData`, `ni::CedulaData`, `pa::CedulaData`, `mrz::MrzData`) son `#[non_exhaustive]`, para poder crecer sin romper su código: un `match` necesita un brazo `_`, y los datos se leen igual pero no se construyen con un literal.
-- `{:?}` de los datos que devuelve `parse` omite los datos personales (nombres, números, fechas, sexo y nacionalidad), para que no acaben en registros. Los campos se leen igual.
+- `{:?}` de los datos que devuelve `parse` omite los que identifican a la persona (nombres, números, fechas, sexo y la nacionalidad de la MRZ), para que no acaben en registros. Sigue mostrando el emisor, el tipo de documento y los códigos de lugar, que pueden indicar que alguien nació en el extranjero o está naturalizado. Los campos se leen igual.
 - Documentado: `hn.identidad` y `ni::CedulaData::birth_year_candidates(None)` leen el reloj del sistema, que no existe en `wasm32-unknown-unknown`.
 
 ### Corregido

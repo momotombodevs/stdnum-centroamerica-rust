@@ -26,6 +26,7 @@ impl Default for Dpi {
 
 /// Componentes de un DPI.
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[non_exhaustive]
 pub struct DpiData {
     /// Los ocho dígitos del número de registro.
     pub serial: String,

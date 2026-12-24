@@ -17,6 +17,7 @@ pub struct Cedula;
 
 /// Tipo de cédula de Panamá, según el prefijo.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[non_exhaustive]
 pub enum CedulaKind {
     /// Nacido en Panamá: `P-TOMO-ASIENTO`.
     Birth,
@@ -30,6 +31,7 @@ pub enum CedulaKind {
 
 /// Componentes de una cédula de Panamá, tal como aparecen en el número.
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[non_exhaustive]
 pub struct CedulaData {
     /// Tipo de cédula.
     pub kind: CedulaKind,

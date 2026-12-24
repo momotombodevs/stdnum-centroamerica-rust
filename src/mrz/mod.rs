@@ -21,6 +21,7 @@ use fields::MrzFields;
 
 /// Datos de una MRZ válida. Las fechas son AAMMDD tal como aparecen: el siglo no se infiere.
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[non_exhaustive]
 pub struct MrzData {
     /// Tipo de documento, p. ej. `P` (pasaporte) o `I` (cédula).
     pub document_code: String,

@@ -14,6 +14,7 @@ pub struct Identidad;
 
 /// Componentes de un número de identidad de Honduras.
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[non_exhaustive]
 pub struct IdentidadData {
     /// Departamento, 1-18; `None` con un código especial.
     pub department_code: Option<u8>,

@@ -1,5 +1,6 @@
 /// Alcance de la validación de un documento.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[non_exhaustive]
 pub enum Level {
     /// Valida formato y dígito o letra de control.
     Complete,

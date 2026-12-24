@@ -34,6 +34,7 @@ pub struct Cedula {
 
 /// Componentes de una cédula de Nicaragua. El municipio y la letra no se contrastan con el CSE.
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[non_exhaustive]
 pub struct CedulaData {
     /// Código de municipio; 888 son nacidos en el extranjero (fuente única).
     pub municipality_code: u16,

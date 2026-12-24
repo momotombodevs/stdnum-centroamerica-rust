@@ -3,6 +3,7 @@ use std::fmt;
 
 /// Motivo por el que un número no es válido.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[non_exhaustive]
 pub enum ValidationError {
     /// Longitud, caracteres o estructura incorrectos.
     Format,
